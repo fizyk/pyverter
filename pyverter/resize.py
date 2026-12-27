@@ -6,7 +6,7 @@ import signal
 from multiprocessing import Process, Queue
 from multiprocessing.synchronize import Event
 from queue import Empty
-from typing import Any, Dict, List, NamedTuple
+from typing import Any, NamedTuple
 
 import click
 from PIL import Image
@@ -55,7 +55,7 @@ class Resizer:
         images_to_process: Queue = Queue()
         images_processed: Queue = Queue()
 
-        processes: List[NonInteruptableProcess] = []
+        processes: list[NonInteruptableProcess] = []
         for _ in range(process_no):
             process = NonInteruptableProcess(
                 target=self.process_images,
@@ -71,14 +71,14 @@ class Resizer:
             image_counter += 1
         click.echo(f"Found {image_counter} image files.")
 
-        converted: List[ProcessedImages] = []
-        skipped: List[ProcessedImages] = []
-        errored: List[ProcessedImages] = []
+        converted: list[ProcessedImages] = []
+        skipped: list[ProcessedImages] = []
+        errored: list[ProcessedImages] = []
         size_before = 0
         size_after = 0
 
         try:
-            items: List[ProcessedImages] = []
+            items: list[ProcessedImages] = []
             with click.progressbar(
                 items,
                 show_percent=True,
@@ -158,7 +158,7 @@ class Resizer:
                 width = int(image.width * self.max_size / image.height)
                 height = self.max_size
             new_image = image.resize((int(width), int(height)), Image.Resampling.LANCZOS)
-            kwargs: Dict[str, Any] = {"quality": 75}
+            kwargs: dict[str, Any] = {"quality": 75}
             if exif := image.info.get("exif"):
                 kwargs["exif"] = exif
             try:
