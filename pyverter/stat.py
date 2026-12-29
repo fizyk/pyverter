@@ -2,8 +2,8 @@
 
 import pathlib
 from collections import defaultdict
+from collections.abc import Generator
 from queue import SimpleQueue
-from typing import Dict, Generator
 
 import click
 from PIL import Image
@@ -22,7 +22,7 @@ def list_images(path: pathlib.Path) -> Generator[pathlib.Path, None, None]:
                 try:
                     with Image.open(children_path):
                         yield children_path
-                except IOError:
+                except OSError:
                     pass
 
 
@@ -33,7 +33,7 @@ def count_images(path):
 
 def image_stats(images: Generator[pathlib.Path, None, None]) -> int:
     """Actual print all images statistics."""
-    size_stat: Dict = defaultdict(int)
+    size_stat: dict = defaultdict(int)
     images_count = 0
     for image_file in images:
         with Image.open(image_file) as image:

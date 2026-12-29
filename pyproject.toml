@@ -68,7 +68,9 @@ select = [
     "E",   # pycodestyle
     "F",   # pyflakes
     "I",   # isort
+    "PYI", # flake8-pyi
     "RUF", # Ruff specific
+    "UP",  # pyupgrade
 ]
 
 [tool.pyproject-fmt]
@@ -83,6 +85,7 @@ sub_table_spacing = "\n"
 exclude = [
     "build/*",
 ]
+python_version = "3.12"
 
 [tool.pytest.ini_options]
 testpaths = "tests"
