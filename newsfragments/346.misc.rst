@@ -1,0 +1,1 @@
+Enable Ruff's flake8-simplify checks and simplify how image sizes are grouped across orientations.
