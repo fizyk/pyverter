@@ -37,10 +37,8 @@ def image_stats(images: Generator[pathlib.Path, None, None]) -> int:
     images_count = 0
     for image_file in images:
         with Image.open(image_file) as image:
-            if image.width > image.height:
-                size = (image.width, image.height)
-            else:
-                size = (image.height, image.width)
+            width, height = image.size
+            size = (width, height) if width > height else (height, width)
             size_stat[size] += 1
             images_count += 1
     click.echo("Sizes:")

@@ -70,6 +70,7 @@ select = [
     "I",   # isort
     "PYI", # flake8-pyi
     "RUF", # Ruff specific
+    "SIM", # flake8-simplify
     "UP",  # pyupgrade
 ]
 

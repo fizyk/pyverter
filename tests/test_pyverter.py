@@ -8,7 +8,7 @@ from PIL import Image
 from pytest import FixtureRequest
 
 from pyverter.resize import Resizer
-from pyverter.stat import count_images, list_images
+from pyverter.stat import count_images, image_stats, list_images
 
 SAMPLE_IMAGE_NAME = "DALL·E generated art.png"
 
@@ -37,6 +37,17 @@ def test_list_images(samples_path: Path) -> None:
 def test_count_images(samples_path: Path) -> None:
     """Check proper image counting."""
     assert count_images(samples_path) == 1
+
+
+def test_image_stats_groups_rotated_sizes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Count portrait and landscape images of the same dimensions together."""
+    for index, size in enumerate(((4, 2), (2, 4), (3, 3))):
+        with Image.new("RGB", size) as image:
+            image.save(tmp_path / f"{index}.png")
+
+    assert image_stats(list_images(tmp_path)) == 3
+    rows = capsys.readouterr().out.splitlines()
+    assert sorted(row.split() for row in rows[1:]) == [["3x3", ":", "1"], ["4x2", ":", "2"]]
 
 
 def test_resize_image(samples_path, destination_image, tmp_path: Path) -> None:
